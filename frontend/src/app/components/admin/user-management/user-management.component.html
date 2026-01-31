@@ -1,0 +1,78 @@
+<div class="page animate-fade-in">
+    <div class="page-header">
+        <h1>User Management</h1>
+        <p>View and manage all registered users</p>
+    </div>
+
+    <div class="filters-bar">
+        <div class="search-box">
+            <span class="material-icons">search</span>
+            <input type="text" placeholder="Search users..." [(ngModel)]="searchTerm" (input)="onSearch()">
+        </div>
+
+        <div class="tab-pills">
+            <button class="pill" [class.active]="activeTab === 'all'" (click)="setTab('all')">
+                All Users
+            </button>
+            <button class="pill" [class.active]="activeTab === 'students'" (click)="setTab('students')">
+                Students
+            </button>
+            <button class="pill" [class.active]="activeTab === 'teachers'" (click)="setTab('teachers')">
+                Teachers
+            </button>
+        </div>
+    </div>
+
+    <div class="users-table card" *ngIf="!loading && filteredUsers.length > 0">
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>User</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Subscription</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let user of filteredUsers">
+                        <td>
+                            <div class="user-cell">
+                                <div class="avatar">{{ user.username.charAt(0).toUpperCase() }}</div>
+                                <div class="user-info">
+                                    <strong>{{ user.username }}</strong>
+                                    <span class="text-muted" *ngIf="user.firstName">
+                                        {{ user.firstName }} {{ user.lastName }}
+                                    </span>
+                                </div>
+                            </div>
+                        </td>
+                        <td>{{ user.email }}</td>
+                        <td>
+                            <span class="badge" [class.badge-danger]="user.role === 'ADMIN'"
+                                [class.badge-warning]="user.role === 'TEACHER'"
+                                [class.badge-primary]="user.role === 'STUDENT'">
+                                {{ user.role }}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="badge" [class.badge-success]="user.isSubscribed"
+                                [class.badge-secondary]="!user.isSubscribed" *ngIf="user.role === 'STUDENT'">
+                                {{ user.isSubscribed ? 'Premium' : 'Free' }}
+                            </span>
+                            <span class="text-muted" *ngIf="user.role !== 'STUDENT'">N/A</span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="empty-state card" *ngIf="!loading && filteredUsers.length === 0">
+        <span class="material-icons">people</span>
+        <h3>No users found</h3>
+        <p>Try adjusting your search or filters</p>
+    </div>
+
+    <app-loading-spinner *ngIf="loading"></app-loading-spinner>
+</div>

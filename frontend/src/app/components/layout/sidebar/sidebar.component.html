@@ -1,0 +1,25 @@
+<aside class="sidebar" [class.collapsed]="collapsed">
+    <div class="sidebar-header">
+        <div class="logo">
+            <span class="logo-icon">📝</span>
+            <span class="logo-text" *ngIf="!collapsed">ExamPortal</span>
+        </div>
+    </div>
+
+    <nav class="sidebar-nav">
+        <a *ngFor="let item of navItems" [routerLink]="item.route" routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: item.route.includes('dashboard') }" class="nav-item"
+            [title]="collapsed ? item.label : ''">
+            <span class="material-icons nav-icon">{{ item.icon }}</span>
+            <span class="nav-label" *ngIf="!collapsed">{{ item.label }}</span>
+        </a>
+    </nav>
+
+    <div class="sidebar-footer">
+        <div class="role-badge" [class.role-admin]="userRole === 'ADMIN'" [class.role-teacher]="userRole === 'TEACHER'"
+            [class.role-student]="userRole === 'STUDENT'">
+            <span class="material-icons" *ngIf="collapsed">person</span>
+            <span *ngIf="!collapsed">{{ userRole }}</span>
+        </div>
+    </div>
+</aside>

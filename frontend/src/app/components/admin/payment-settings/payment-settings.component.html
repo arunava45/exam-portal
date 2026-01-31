@@ -1,0 +1,88 @@
+<div class="page animate-fade-in">
+    <div class="page-header">
+        <h1>Payment Settings</h1>
+        <p>Configure your payment gateway and subscription pricing</p>
+    </div>
+
+    <div class="alert alert-success" *ngIf="success">
+        <span class="material-icons">check_circle</span>
+        {{ success }}
+    </div>
+
+    <div class="alert alert-error" *ngIf="error">
+        <span class="material-icons">error</span>
+        {{ error }}
+    </div>
+
+    <div class="settings-card card" *ngIf="!loading">
+        <div class="card-body">
+            <form [formGroup]="settingsForm" (ngSubmit)="onSubmit()">
+                <div class="section-title">Payment Gateway</div>
+
+                <div class="form-group">
+                    <label class="form-label">Gateway Provider</label>
+                    <select class="form-control" formControlName="gatewayName">
+                        <option value="RAZORPAY">Razorpay</option>
+                        <option value="STRIPE">Stripe</option>
+                        <option value="PAYPAL">PayPal</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">API Key</label>
+                        <input type="text" class="form-control" formControlName="apiKey" placeholder="Enter API key">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Secret Key</label>
+                        <input type="password" class="form-control" formControlName="secretKey"
+                            placeholder="Enter secret key">
+                    </div>
+                </div>
+
+                <div class="toggle-group">
+                    <label class="toggle-label">
+                        <input type="checkbox" formControlName="isEnabled">
+                        <span class="toggle-switch"></span>
+                        <span class="toggle-text">Enable Payments</span>
+                    </label>
+
+                    <label class="toggle-label">
+                        <input type="checkbox" formControlName="testMode">
+                        <span class="toggle-switch"></span>
+                        <span class="toggle-text">Test Mode (No real payments)</span>
+                    </label>
+                </div>
+
+                <div class="section-title mt-4">Subscription Pricing</div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Monthly Price (₹)</label>
+                        <input type="number" class="form-control" formControlName="monthlyPrice" min="1">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Yearly Price (₹)</label>
+                        <input type="number" class="form-control" formControlName="yearlyPrice" min="1">
+                    </div>
+                </div>
+
+                <div class="savings-preview">
+                    <span class="material-icons">info</span>
+                    Yearly subscribers will save ₹{{ (settingsForm.get('monthlyPrice')?.value * 12) -
+                    settingsForm.get('yearlyPrice')?.value }}
+                    ({{ (((settingsForm.get('monthlyPrice')?.value * 12) - settingsForm.get('yearlyPrice')?.value) /
+                    (settingsForm.get('monthlyPrice')?.value * 12) * 100) | number:'1.0-0' }}% off)
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary" [disabled]="saving || settingsForm.invalid">
+                        {{ saving ? 'Saving...' : 'Save Settings' }}
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <app-loading-spinner *ngIf="loading"></app-loading-spinner>
+</div>

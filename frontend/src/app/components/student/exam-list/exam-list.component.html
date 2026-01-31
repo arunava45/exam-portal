@@ -1,0 +1,88 @@
+<div class="page animate-fade-in">
+    <div class="page-header">
+        <h1>Available Exams</h1>
+        <p>Choose an exam to test your knowledge</p>
+    </div>
+
+    <!-- Filters -->
+    <div class="filters-bar">
+        <div class="search-box">
+            <span class="material-icons">search</span>
+            <input type="text" placeholder="Search exams..." [(ngModel)]="searchTerm" (input)="onSearch()">
+        </div>
+
+        <div class="filter-pills">
+            <button class="pill" [class.active]="filterType === 'all'" (click)="setFilter('all')">
+                All
+            </button>
+            <button class="pill" [class.active]="filterType === 'free'" (click)="setFilter('free')">
+                Free
+            </button>
+            <button class="pill" [class.active]="filterType === 'premium'" (click)="setFilter('premium')">
+                Premium
+            </button>
+        </div>
+    </div>
+
+    <!-- Exam Grid -->
+    <div class="exams-grid" *ngIf="!loading">
+        <div class="exam-card card card-hover" *ngFor="let exam of filteredExams" [class.locked]="!canAccessExam(exam)">
+
+            <div class="exam-badge" *ngIf="exam.isPremium">
+                <span class="badge badge-premium">👑 Premium</span>
+            </div>
+
+            <div class="card-body">
+                <h3>{{ exam.title }}</h3>
+                <p class="exam-description">{{ exam.description || 'Test your knowledge with this exam.' }}</p>
+
+                <div class="exam-stats">
+                    <div class="stat">
+                        <span class="material-icons">help_outline</span>
+                        <span>{{ exam.questionCount }} Questions</span>
+                    </div>
+                    <div class="stat">
+                        <span class="material-icons">schedule</span>
+                        <span>{{ exam.durationMinutes }} Minutes</span>
+                    </div>
+                    <div class="stat">
+                        <span class="material-icons">stars</span>
+                        <span>{{ exam.totalMarks }} Marks</span>
+                    </div>
+                </div>
+
+                <div class="exam-details">
+                    <div class="detail">
+                        <span class="label">Passing:</span>
+                        <span class="value">{{ exam.passingPercentage }}%</span>
+                    </div>
+                    <div class="detail" *ngIf="exam.negativeMarking > 0">
+                        <span class="label">Negative:</span>
+                        <span class="value text-danger">-{{ exam.negativeMarking }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-footer">
+                <a *ngIf="canAccessExam(exam)" [routerLink]="['/student/exam', exam.id]" class="btn btn-primary w-100">
+                    <span class="material-icons">play_arrow</span>
+                    Start Exam
+                </a>
+
+                <a *ngIf="!canAccessExam(exam)" routerLink="/student/subscription" class="btn btn-outline w-100">
+                    <span class="material-icons">lock</span>
+                    Unlock with Premium
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Empty State -->
+    <div class="empty-state" *ngIf="!loading && filteredExams.length === 0">
+        <span class="material-icons">quiz</span>
+        <h3>No exams found</h3>
+        <p>Try adjusting your search or filters</p>
+    </div>
+
+    <app-loading-spinner *ngIf="loading"></app-loading-spinner>
+</div>

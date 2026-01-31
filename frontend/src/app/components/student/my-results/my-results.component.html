@@ -1,0 +1,57 @@
+<div class="page animate-fade-in">
+    <div class="page-header">
+        <h1>My Results</h1>
+        <p>View your exam history and performance</p>
+    </div>
+
+    <div class="results-table card" *ngIf="!loading && results.length > 0">
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Exam</th>
+                        <th>Score</th>
+                        <th>Correct/Total</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let result of results">
+                        <td>
+                            <span class="exam-title">{{ result.examTitle }}</span>
+                        </td>
+                        <td>
+                            <span class="score" [class.passed]="result.passed" [class.failed]="!result.passed">
+                                {{ result.percentage | number:'1.0-0' }}%
+                            </span>
+                        </td>
+                        <td>{{ result.correctAnswers }}/{{ result.totalQuestions }}</td>
+                        <td>
+                            <span class="badge" [class.badge-success]="result.passed"
+                                [class.badge-danger]="!result.passed">
+                                {{ result.passed ? 'Passed' : 'Failed' }}
+                            </span>
+                        </td>
+                        <td>
+                            <a [routerLink]="['/student/result', result.id]" class="btn btn-sm btn-secondary">
+                                View Details
+                            </a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="empty-state card" *ngIf="!loading && results.length === 0">
+        <span class="material-icons">assessment</span>
+        <h3>No results yet</h3>
+        <p>Take an exam to see your results here</p>
+        <a routerLink="/student/exams" class="btn btn-primary">
+            Browse Exams
+        </a>
+    </div>
+
+    <app-loading-spinner *ngIf="loading"></app-loading-spinner>
+</div>

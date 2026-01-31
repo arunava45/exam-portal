@@ -1,0 +1,67 @@
+<div class="page animate-fade-in">
+    <div class="page-header">
+        <h1>{{ isEditMode ? 'Edit Exam' : 'Create New Exam' }}</h1>
+        <p>{{ isEditMode ? 'Update exam settings' : 'Set up your exam details' }}</p>
+    </div>
+
+    <div class="form-card card" *ngIf="!loading">
+        <div class="card-body">
+            <form [formGroup]="examForm" (ngSubmit)="onSubmit()">
+                <div class="form-group">
+                    <label class="form-label">Exam Title *</label>
+                    <input type="text" class="form-control" formControlName="title"
+                        placeholder="e.g., Mathematics Final Exam">
+                    <div class="error-message"
+                        *ngIf="examForm.get('title')?.errors?.required && examForm.get('title')?.touched">
+                        Title is required
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Description</label>
+                    <textarea class="form-control" formControlName="description" rows="3"
+                        placeholder="Brief description of the exam"></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Duration (minutes) *</label>
+                        <input type="number" class="form-control" formControlName="durationMinutes" min="5">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Total Marks *</label>
+                        <input type="number" class="form-control" formControlName="totalMarks" min="1">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Negative Marking (per wrong answer)</label>
+                        <input type="number" class="form-control" formControlName="negativeMarking" min="0" step="0.25">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Passing Percentage *</label>
+                        <input type="number" class="form-control" formControlName="passingPercentage" min="1" max="100">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="toggle-label">
+                        <input type="checkbox" formControlName="isPremium">
+                        <span class="toggle-switch"></span>
+                        <span class="toggle-text">Premium Exam (requires subscription)</span>
+                    </label>
+                </div>
+
+                <div class="form-actions">
+                    <a routerLink="/admin/exams" class="btn btn-secondary">Cancel</a>
+                    <button type="submit" class="btn btn-primary" [disabled]="saving || examForm.invalid">
+                        {{ saving ? 'Saving...' : (isEditMode ? 'Update & Continue' : 'Create & Add Questions') }}
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <app-loading-spinner *ngIf="loading"></app-loading-spinner>
+</div>

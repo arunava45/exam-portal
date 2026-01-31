@@ -1,0 +1,46 @@
+# Common
+.DS_Store
+node_modules/
+dist/
+dist-server/
+tmp/
+out/
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.idea/
+.vscode/
+*.swp
+*.bak
+*.tmp
+
+# Java / Maven
+target/
+backend/target/
+.mvn/
+mvnw
+mvnw.cmd
+.gradle/
+build/
+*.class
+*.jar
+*.war
+*.ear
+
+# Node / Angular
+frontend/node_modules/
+frontend/dist/
+.angular/
+.npm/
+.cache/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# OS files
+Thumbs.db
+Desktop.ini

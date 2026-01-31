@@ -1,0 +1,77 @@
+<div class="page animate-fade-in">
+    <div class="page-header">
+        <div>
+            <h1>Manage Exams</h1>
+            <p>Create, edit, and manage all exams</p>
+        </div>
+        <a routerLink="/admin/exams/create" class="btn btn-primary">
+            <span class="material-icons">add</span>
+            Create Exam
+        </a>
+    </div>
+
+    <div class="exams-table card" *ngIf="!loading && exams.length > 0">
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Questions</th>
+                        <th>Duration</th>
+                        <th>Type</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let exam of exams">
+                        <td>
+                            <strong>{{ exam.title }}</strong>
+                            <div class="text-muted">{{ exam.description?.substring(0, 50) }}...</div>
+                        </td>
+                        <td>{{ exam.questionCount }}</td>
+                        <td>{{ exam.durationMinutes }} mins</td>
+                        <td>
+                            <span class="badge" [class.badge-premium]="exam.isPremium"
+                                [class.badge-primary]="!exam.isPremium">
+                                {{ exam.isPremium ? 'Premium' : 'Free' }}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="badge" [class.badge-success]="exam.isActive"
+                                [class.badge-warning]="!exam.isActive">
+                                {{ exam.isActive ? 'Active' : 'Inactive' }}
+                            </span>
+                        </td>
+                        <td>
+                            <div class="action-buttons">
+                                <a [routerLink]="['/admin/exams', exam.id, 'questions']"
+                                    class="btn btn-sm btn-secondary" title="Upload Questions">
+                                    <span class="material-icons">upload_file</span>
+                                </a>
+                                <a [routerLink]="['/admin/exams', exam.id, 'edit']" class="btn btn-sm btn-secondary"
+                                    title="Edit">
+                                    <span class="material-icons">edit</span>
+                                </a>
+                                <button class="btn btn-sm btn-danger" (click)="deleteExam(exam)" title="Delete">
+                                    <span class="material-icons">delete</span>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="empty-state card" *ngIf="!loading && exams.length === 0">
+        <span class="material-icons">quiz</span>
+        <h3>No exams yet</h3>
+        <p>Create your first exam to get started</p>
+        <a routerLink="/admin/exams/create" class="btn btn-primary">
+            Create Exam
+        </a>
+    </div>
+
+    <app-loading-spinner *ngIf="loading"></app-loading-spinner>
+</div>

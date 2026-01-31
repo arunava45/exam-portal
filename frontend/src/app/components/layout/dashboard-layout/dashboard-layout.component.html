@@ -1,0 +1,12 @@
+<div class="dashboard-layout" [class.sidebar-collapsed]="!sidebarOpen">
+    <app-sidebar [collapsed]="!sidebarOpen" [userRole]="currentUser?.role"></app-sidebar>
+
+    <div class="main-area">
+        <app-header [user]="currentUser" [sidebarOpen]="sidebarOpen" (toggleSidebar)="toggleSidebar()">
+        </app-header>
+
+        <main class="main-content">
+            <router-outlet></router-outlet>
+        </main>
+    </div>
+</div>

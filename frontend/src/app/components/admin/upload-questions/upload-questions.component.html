@@ -1,0 +1,112 @@
+<div class="page animate-fade-in" *ngIf="!loading">
+    <div class="page-header">
+        <div>
+            <h1>Upload Questions</h1>
+            <p>{{ exam?.title }}</p>
+        </div>
+        <a routerLink="/admin/exams" class="btn btn-secondary">
+            <span class="material-icons">arrow_back</span>
+            Back to Exams
+        </a>
+    </div>
+
+    <div class="alert alert-success" *ngIf="success">
+        <span class="material-icons">check_circle</span>
+        {{ success }}
+    </div>
+
+    <div class="alert alert-error" *ngIf="error">
+        <span class="material-icons">error</span>
+        {{ error }}
+    </div>
+
+    <div class="upload-section card">
+        <div class="card-body">
+            <div class="upload-zone" [class.has-file]="selectedFile" (dragover)="onDragOver($event)"
+                (drop)="onDrop($event)">
+                <input type="file" id="fileInput" accept=".csv" (change)="onFileSelected($event)" hidden>
+
+                <div class="upload-content" *ngIf="!selectedFile">
+                    <span class="material-icons">cloud_upload</span>
+                    <h3>Drop your CSV file here</h3>
+                    <p>or</p>
+                    <label for="fileInput" class="btn btn-primary">
+                        Browse Files
+                    </label>
+                </div>
+
+                <div class="file-info" *ngIf="selectedFile">
+                    <span class="material-icons">description</span>
+                    <div class="file-details">
+                        <h4>{{ selectedFile.name }}</h4>
+                        <span>{{ (selectedFile.size / 1024).toFixed(2) }} KB</span>
+                    </div>
+                    <button class="btn btn-ghost" (click)="selectedFile = null">
+                        <span class="material-icons">close</span>
+                    </button>
+                </div>
+            </div>
+
+            <button class="btn btn-primary btn-lg w-100 mt-4" [disabled]="!selectedFile || uploading"
+                (click)="uploadFile()">
+                <span class="material-icons" *ngIf="!uploading">upload</span>
+                {{ uploading ? 'Uploading...' : 'Upload Questions' }}
+            </button>
+        </div>
+    </div>
+
+    <div class="csv-format card">
+        <div class="card-header">
+            <h3>CSV Format Guide</h3>
+        </div>
+        <div class="card-body">
+            <p>Your CSV file should have the following columns:</p>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Question</th>
+                            <th>Option A</th>
+                            <th>Option B</th>
+                            <th>Option C</th>
+                            <th>Option D</th>
+                            <th>Correct Answer</th>
+                            <th>Marks</th>
+                            <th>Explanation</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>What is 2+2?</td>
+                            <td>3</td>
+                            <td>4</td>
+                            <td>5</td>
+                            <td>6</td>
+                            <td>B</td>
+                            <td>1</td>
+                            <td>Basic math</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="note">
+                <span class="material-icons">info</span>
+                The first row should be the header. Marks and Explanation columns are optional.
+            </p>
+        </div>
+    </div>
+
+    <div class="current-questions card" *ngIf="exam?.questions && exam.questions.length > 0">
+        <div class="card-header">
+            <h3>Current Questions ({{ exam.questionCount }})</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-item" *ngFor="let q of exam.questions; let i = index">
+                <span class="q-num">Q{{ i + 1 }}</span>
+                <span class="q-text">{{ q.questionText }}</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<app-loading-spinner *ngIf="loading"></app-loading-spinner>

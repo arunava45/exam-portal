@@ -1,0 +1,161 @@
+<div class="exam-container" *ngIf="!loading">
+    <!-- Pre-Exam Screen -->
+    <div class="pre-exam" *ngIf="!examStarted && exam">
+        <div class="pre-exam-card card animate-fade-in">
+            <div class="card-body">
+                <h1>{{ exam.title }}</h1>
+                <p class="description">{{ exam.description }}</p>
+
+                <div class="exam-info-grid">
+                    <div class="info-item">
+                        <span class="material-icons">help_outline</span>
+                        <div class="info-content">
+                            <span class="label">Questions</span>
+                            <span class="value">{{ questions.length }}</span>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <span class="material-icons">schedule</span>
+                        <div class="info-content">
+                            <span class="label">Duration</span>
+                            <span class="value">{{ exam.durationMinutes }} mins</span>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <span class="material-icons">stars</span>
+                        <div class="info-content">
+                            <span class="label">Total Marks</span>
+                            <span class="value">{{ exam.totalMarks }}</span>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <span class="material-icons">check_circle</span>
+                        <div class="info-content">
+                            <span class="label">Passing</span>
+                            <span class="value">{{ exam.passingPercentage }}%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="instructions">
+                    <h3>Instructions</h3>
+                    <ul>
+                        <li>The exam has {{ questions.length }} multiple choice questions.</li>
+                        <li>You have {{ exam.durationMinutes }} minutes to complete the exam.</li>
+                        <li>Each correct answer awards marks. Wrong answers {{ exam.negativeMarking > 0 ? 'deduct ' +
+                            exam.negativeMarking + ' marks' : 'do not deduct marks' }}.</li>
+                        <li>You can navigate between questions using the navigation panel.</li>
+                        <li>The exam will auto-submit when time runs out.</li>
+                    </ul>
+                </div>
+
+                <button class="btn btn-primary btn-lg" (click)="startExam()">
+                    <span class="material-icons">play_arrow</span>
+                    Start Exam
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Exam Screen -->
+    <div class="exam-screen" *ngIf="examStarted && currentQuestion">
+        <!-- Header -->
+        <div class="exam-header">
+            <div class="exam-title">
+                <h2>{{ exam?.title }}</h2>
+            </div>
+            <div class="timer" [class.warning]="timeRemaining < 300">
+                <span class="material-icons">timer</span>
+                {{ formattedTime }}
+            </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-bar">
+            <div class="progress-fill" [style.width.%]="progress"></div>
+        </div>
+
+        <div class="exam-content">
+            <!-- Question Panel -->
+            <div class="question-panel">
+                <div class="question-header">
+                    <span class="question-number">Question {{ currentQuestionIndex + 1 }} of {{ questions.length
+                        }}</span>
+                    <span class="question-marks">{{ currentQuestion.marks }} mark(s)</span>
+                </div>
+
+                <div class="question-text">
+                    {{ currentQuestion.questionText }}
+                </div>
+
+                <div class="options-list">
+                    <div class="option" [class.selected]="isSelected('A')" (click)="selectAnswer('A')">
+                        <span class="option-letter">A</span>
+                        <span class="option-text">{{ currentQuestion.optionA }}</span>
+                    </div>
+                    <div class="option" [class.selected]="isSelected('B')" (click)="selectAnswer('B')">
+                        <span class="option-letter">B</span>
+                        <span class="option-text">{{ currentQuestion.optionB }}</span>
+                    </div>
+                    <div class="option" [class.selected]="isSelected('C')" (click)="selectAnswer('C')">
+                        <span class="option-letter">C</span>
+                        <span class="option-text">{{ currentQuestion.optionC }}</span>
+                    </div>
+                    <div class="option" [class.selected]="isSelected('D')" (click)="selectAnswer('D')">
+                        <span class="option-letter">D</span>
+                        <span class="option-text">{{ currentQuestion.optionD }}</span>
+                    </div>
+                </div>
+
+                <div class="navigation-buttons">
+                    <button class="btn btn-secondary" [disabled]="currentQuestionIndex === 0"
+                        (click)="previousQuestion()">
+                        <span class="material-icons">arrow_back</span>
+                        Previous
+                    </button>
+                    <button *ngIf="currentQuestionIndex < questions.length - 1" class="btn btn-primary"
+                        (click)="nextQuestion()">
+                        Next
+                        <span class="material-icons">arrow_forward</span>
+                    </button>
+                    <button *ngIf="currentQuestionIndex === questions.length - 1" class="btn btn-success"
+                        [disabled]="submitting" (click)="submitExam()">
+                        <span class="material-icons">send</span>
+                        {{ submitting ? 'Submitting...' : 'Submit Exam' }}
+                    </button>
+                </div>
+            </div>
+
+            <!-- Question Navigator -->
+            <div class="question-navigator">
+                <div class="navigator-header">
+                    <h3>Questions</h3>
+                    <span class="answered-count">{{ answeredCount }}/{{ questions.length }} answered</span>
+                </div>
+                <div class="navigator-grid">
+                    <button *ngFor="let q of questions; let i = index" class="navigator-btn"
+                        [class.current]="i === currentQuestionIndex" [class.answered]="isQuestionAnswered(q.id)"
+                        (click)="goToQuestion(i)">
+                        {{ i + 1 }}
+                    </button>
+                </div>
+                <div class="navigator-legend">
+                    <div class="legend-item">
+                        <span class="legend-dot current"></span>
+                        Current
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-dot answered"></span>
+                        Answered
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-dot"></span>
+                        Not answered
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<app-loading-spinner *ngIf="loading"></app-loading-spinner>

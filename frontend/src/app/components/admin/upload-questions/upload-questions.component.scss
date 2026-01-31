@@ -1,0 +1,155 @@
+.page {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 2rem;
+
+    h1 {
+        font-size: 1.75rem;
+        margin-bottom: 0.25rem;
+    }
+
+    p {
+        color: #94a3b8;
+        margin: 0;
+    }
+}
+
+.upload-section {
+    margin-bottom: 2rem;
+}
+
+.upload-zone {
+    border: 2px dashed rgba(99, 102, 241, 0.3);
+    border-radius: 16px;
+    padding: 3rem 2rem;
+    text-align: center;
+    transition: all 0.2s ease;
+    background: rgba(99, 102, 241, 0.05);
+
+    &:hover,
+    &.dragover {
+        border-color: #6366f1;
+        background: rgba(99, 102, 241, 0.1);
+    }
+
+    &.has-file {
+        border-style: solid;
+        border-color: #22c55e;
+        background: rgba(34, 197, 94, 0.05);
+    }
+}
+
+.upload-content {
+    .material-icons {
+        font-size: 4rem;
+        color: #6366f1;
+        margin-bottom: 1rem;
+    }
+
+    h3 {
+        font-size: 1.25rem;
+        margin-bottom: 0.5rem;
+    }
+
+    p {
+        color: #64748b;
+        margin-bottom: 1rem;
+    }
+}
+
+.file-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    justify-content: center;
+
+    .material-icons {
+        font-size: 3rem;
+        color: #22c55e;
+    }
+
+    .file-details {
+        text-align: left;
+
+        h4 {
+            margin: 0 0 0.25rem;
+        }
+
+        span {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+    }
+}
+
+.csv-format {
+    margin-bottom: 2rem;
+
+    .card-header h3 {
+        font-size: 1.1rem;
+        margin: 0;
+    }
+
+    p {
+        margin-bottom: 1rem;
+    }
+
+    .note {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-top: 1rem;
+        padding: 1rem;
+        background: rgba(99, 102, 241, 0.1);
+        border-radius: 8px;
+        color: #94a3b8;
+        font-size: 0.9rem;
+
+        .material-icons {
+            color: #6366f1;
+        }
+    }
+}
+
+.current-questions {
+    .card-header h3 {
+        font-size: 1.1rem;
+        margin: 0;
+    }
+
+    .card-body {
+        max-height: 400px;
+        overflow-y: auto;
+    }
+}
+
+.question-item {
+    display: flex;
+    gap: 1rem;
+    padding: 0.75rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+
+    &:last-child {
+        border-bottom: none;
+    }
+
+    .q-num {
+        font-weight: 700;
+        color: #6366f1;
+        min-width: 40px;
+    }
+
+    .q-text {
+        color: #f1f5f9;
+    }
+}
+
+.mt-4 {
+    margin-top: 1.5rem;
+}

@@ -1,0 +1,92 @@
+<div class="result-page animate-fade-in" *ngIf="result && !loading">
+    <div class="result-card card">
+        <div class="result-header" [class.passed]="result.passed" [class.failed]="!result.passed">
+            <div class="result-icon">
+                <span class="material-icons">{{ result.passed ? 'emoji_events' : 'sentiment_dissatisfied' }}</span>
+            </div>
+            <h1>{{ result.passed ? 'Congratulations!' : 'Better luck next time!' }}</h1>
+            <p>{{ result.examTitle }}</p>
+        </div>
+
+        <div class="card-body">
+            <div class="score-circle" [class.passed]="result.passed" [class.failed]="!result.passed">
+                <div class="score-value">{{ result.percentage | number:'1.0-0' }}%</div>
+                <div class="score-label">Your Score</div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="stat-value text-success">{{ result.correctAnswers }}</span>
+                    <span class="stat-label">Correct</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value text-danger">{{ result.wrongAnswers }}</span>
+                    <span class="stat-label">Wrong</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value text-muted">{{ result.unanswered }}</span>
+                    <span class="stat-label">Unanswered</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value">{{ result.obtainedMarks }}/{{ result.totalMarks }}</span>
+                    <span class="stat-label">Marks</span>
+                </div>
+            </div>
+
+            <div class="time-taken">
+                <span class="material-icons">schedule</span>
+                Time taken: {{ formatTime(result.timeTakenSeconds) }}
+            </div>
+
+            <div class="actions">
+                <button class="btn btn-secondary" (click)="toggleDetails()">
+                    <span class="material-icons">{{ showDetails ? 'visibility_off' : 'visibility' }}</span>
+                    {{ showDetails ? 'Hide' : 'View' }} Detailed Answers
+                </button>
+                <a routerLink="/student/exams" class="btn btn-primary">
+                    <span class="material-icons">replay</span>
+                    Take Another Exam
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detailed Answers -->
+    <div class="answer-details card" *ngIf="showDetails && result.answerDetails">
+        <div class="card-header">
+            <h2>Detailed Answers</h2>
+        </div>
+        <div class="card-body">
+            <ng-container *ngFor="let key of getDetailKeys(); let i = index">
+                <div class="answer-item" *ngIf="getAnswerDetail(key) as detail" [class.correct]="detail.isCorrect"
+                    [class.incorrect]="!detail.isCorrect">
+                    <div class="answer-header">
+                        <span class="question-num">Q{{ i + 1 }}</span>
+                        <span class="status-badge" [class.correct]="detail.isCorrect">
+                            {{ detail.isCorrect ? 'Correct' : 'Incorrect' }}
+                        </span>
+                    </div>
+                    <div class="question-text">{{ detail.questionText }}</div>
+                    <div class="answer-row">
+                        <div class="your-answer">
+                            <span class="label">Your answer:</span>
+                            <span class="value" [class.wrong]="!detail.isCorrect">
+                                {{ detail.selectedAnswer || 'Not answered' }}
+                            </span>
+                        </div>
+                        <div class="correct-answer" *ngIf="!detail.isCorrect">
+                            <span class="label">Correct answer:</span>
+                            <span class="value correct">{{ detail.correctAnswer }}</span>
+                        </div>
+                    </div>
+                    <div class="explanation" *ngIf="detail.explanation">
+                        <span class="material-icons">lightbulb</span>
+                        {{ detail.explanation }}
+                    </div>
+                </div>
+            </ng-container>
+        </div>
+    </div>
+</div>
+
+<app-loading-spinner *ngIf="loading"></app-loading-spinner>

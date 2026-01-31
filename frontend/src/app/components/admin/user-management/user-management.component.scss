@@ -1,0 +1,59 @@
+@import '../../student/exam-list/exam-list.component.scss';
+
+.user-cell {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+
+    .avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #6366f1 0%, #818cf8 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        color: white;
+    }
+
+    .user-info {
+        display: flex;
+        flex-direction: column;
+
+        strong {
+            color: #f1f5f9;
+        }
+
+        .text-muted {
+            font-size: 0.8rem;
+        }
+    }
+}
+
+.tab-pills {
+    display: flex;
+    gap: 0.5rem;
+
+    .pill {
+        padding: 0.5rem 1rem;
+        background: #1e293b;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 50px;
+        color: #94a3b8;
+        font-size: 0.875rem;
+        cursor: pointer;
+        transition: all 0.2s ease;
+
+        &:hover {
+            background: #334155;
+            color: #f1f5f9;
+        }
+
+        &.active {
+            background: #6366f1;
+            border-color: #6366f1;
+            color: white;
+        }
+    }
+}

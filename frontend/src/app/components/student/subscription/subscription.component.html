@@ -1,0 +1,122 @@
+<div class="page animate-fade-in">
+    <div class="page-header text-center">
+        <h1>Upgrade to Premium</h1>
+        <p>Get unlimited access to all exams and premium features</p>
+    </div>
+
+    <!-- Already Subscribed -->
+    <div class="subscribed-card card" *ngIf="isSubscribed">
+        <div class="card-body text-center">
+            <span class="premium-icon">👑</span>
+            <h2>You're a Premium Member!</h2>
+            <p>Enjoy unlimited access to all exams and features.</p>
+            <a routerLink="/student/exams" class="btn btn-primary">
+                Browse Premium Exams
+            </a>
+        </div>
+    </div>
+
+    <!-- Subscription Plans -->
+    <div class="subscription-content" *ngIf="!isSubscribed && !loading">
+        <div class="alert alert-success" *ngIf="success">
+            <span class="material-icons">check_circle</span>
+            {{ success }}
+        </div>
+
+        <div class="alert alert-error" *ngIf="error">
+            <span class="material-icons">error</span>
+            {{ error }}
+        </div>
+
+        <div class="plans-grid">
+            <!-- Monthly Plan -->
+            <div class="plan-card card card-hover" [class.selected]="selectedPlan === 'monthly'"
+                (click)="selectPlan('monthly')">
+                <div class="plan-header">
+                    <h3>Monthly</h3>
+                    <div class="price">
+                        <span class="currency">₹</span>
+                        <span class="amount">{{ plans.monthly?.price }}</span>
+                        <span class="period">/month</span>
+                    </div>
+                </div>
+                <div class="plan-body">
+                    <ul class="features">
+                        <li><span class="material-icons">check</span> Access to all exams</li>
+                        <li><span class="material-icons">check</span> Detailed analytics</li>
+                        <li><span class="material-icons">check</span> Premium support</li>
+                        <li><span class="material-icons">check</span> Cancel anytime</li>
+                    </ul>
+                </div>
+                <div class="plan-footer">
+                    <div class="radio-check" [class.checked]="selectedPlan === 'monthly'"></div>
+                </div>
+            </div>
+
+            <!-- Yearly Plan -->
+            <div class="plan-card card card-hover recommended" [class.selected]="selectedPlan === 'yearly'"
+                (click)="selectPlan('yearly')">
+                <div class="recommended-badge">Best Value</div>
+                <div class="plan-header">
+                    <h3>Yearly</h3>
+                    <div class="price">
+                        <span class="currency">₹</span>
+                        <span class="amount">{{ plans.yearly?.price }}</span>
+                        <span class="period">/year</span>
+                    </div>
+                    <span class="discount" *ngIf="plans.yearly?.discount">{{ plans.yearly.discount }}</span>
+                </div>
+                <div class="plan-body">
+                    <ul class="features">
+                        <li><span class="material-icons">check</span> Access to all exams</li>
+                        <li><span class="material-icons">check</span> Detailed analytics</li>
+                        <li><span class="material-icons">check</span> Premium support</li>
+                        <li><span class="material-icons">check</span> Priority features</li>
+                        <li><span class="material-icons">check</span> Exclusive content</li>
+                    </ul>
+                </div>
+                <div class="plan-footer">
+                    <div class="radio-check" [class.checked]="selectedPlan === 'yearly'"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Payment Method -->
+        <div class="payment-section card">
+            <div class="card-header">
+                <h3>Payment Method</h3>
+            </div>
+            <div class="card-body">
+                <div class="payment-methods">
+                    <label class="payment-option" [class.selected]="paymentMethod === 'CARD'">
+                        <input type="radio" name="payment" value="CARD" [(ngModel)]="paymentMethod">
+                        <span class="material-icons">credit_card</span>
+                        <span>Card</span>
+                    </label>
+                    <label class="payment-option" [class.selected]="paymentMethod === 'UPI'">
+                        <input type="radio" name="payment" value="UPI" [(ngModel)]="paymentMethod">
+                        <span class="material-icons">account_balance</span>
+                        <span>UPI</span>
+                    </label>
+                    <label class="payment-option" [class.selected]="paymentMethod === 'NETBANKING'">
+                        <input type="radio" name="payment" value="NETBANKING" [(ngModel)]="paymentMethod">
+                        <span class="material-icons">business</span>
+                        <span>Net Banking</span>
+                    </label>
+                </div>
+
+                <div class="demo-notice">
+                    <span class="material-icons">info</span>
+                    This is a demo payment. No actual payment will be processed.
+                </div>
+
+                <button class="btn btn-primary btn-lg w-100" [disabled]="processing" (click)="subscribe()">
+                    <span class="spinner-sm" *ngIf="processing"></span>
+                    {{ processing ? 'Processing...' : 'Subscribe Now' }}
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <app-loading-spinner *ngIf="loading"></app-loading-spinner>
+</div>

@@ -1,0 +1,136 @@
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 280px;
+    background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+    border-right: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    flex-direction: column;
+    transition: width 0.3s ease;
+    z-index: 100;
+
+    &.collapsed {
+        width: 80px;
+
+        .nav-item {
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .sidebar-header {
+            justify-content: center;
+        }
+    }
+}
+
+.sidebar-header {
+    padding: 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    align-items: center;
+
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+
+        .logo-icon {
+            font-size: 2rem;
+        }
+
+        .logo-text {
+            font-size: 1.25rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #6366f1 0%, #818cf8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    }
+}
+
+.sidebar-nav {
+    flex: 1;
+    padding: 1rem 0;
+    overflow-y: auto;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.875rem 1.5rem;
+    color: #94a3b8;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    border-left: 3px solid transparent;
+    margin: 0.25rem 0;
+
+    &:hover {
+        background: rgba(99, 102, 241, 0.1);
+        color: #f1f5f9;
+    }
+
+    &.active {
+        background: rgba(99, 102, 241, 0.15);
+        color: #818cf8;
+        border-left-color: #6366f1;
+
+        .nav-icon {
+            color: #6366f1;
+        }
+    }
+
+    .nav-icon {
+        font-size: 1.5rem;
+        transition: color 0.2s ease;
+    }
+
+    .nav-label {
+        font-weight: 500;
+        font-size: 0.95rem;
+    }
+}
+
+.sidebar-footer {
+    padding: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.role-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+
+    &.role-admin {
+        background: rgba(239, 68, 68, 0.2);
+        color: #f87171;
+    }
+
+    &.role-teacher {
+        background: rgba(245, 158, 11, 0.2);
+        color: #fbbf24;
+    }
+
+    &.role-student {
+        background: rgba(99, 102, 241, 0.2);
+        color: #818cf8;
+    }
+}
+
+@media (max-width: 1024px) {
+    .sidebar {
+        transform: translateX(-100%);
+
+        &:not(.collapsed) {
+            transform: translateX(0);
+        }
+    }
+}

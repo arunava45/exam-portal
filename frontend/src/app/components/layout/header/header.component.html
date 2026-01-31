@@ -1,0 +1,41 @@
+<header class="header">
+    <div class="header-left">
+        <button class="menu-toggle" (click)="onToggleSidebar()">
+            <span class="material-icons">{{ sidebarOpen ? 'menu_open' : 'menu' }}</span>
+        </button>
+    </div>
+
+    <div class="header-right">
+        <div class="subscription-badge" *ngIf="user?.role === 'STUDENT'">
+            <span class="badge" [class.badge-success]="user?.isSubscribed" [class.badge-warning]="!user?.isSubscribed">
+                {{ user?.isSubscribed ? 'Premium' : 'Free' }}
+            </span>
+        </div>
+
+        <div class="user-menu" (click)="toggleDropdown()">
+            <div class="user-avatar">
+                {{ user?.username?.charAt(0).toUpperCase() }}
+            </div>
+            <div class="user-info" *ngIf="user">
+                <span class="user-name">{{ user.username }}</span>
+                <span class="user-email">{{ user.email }}</span>
+            </div>
+            <span class="material-icons dropdown-icon">expand_more</span>
+
+            <div class="dropdown-menu" *ngIf="dropdownOpen" (click)="$event.stopPropagation()">
+                <div class="dropdown-header">
+                    <div class="user-avatar-lg">{{ user?.username?.charAt(0).toUpperCase() }}</div>
+                    <div class="user-details">
+                        <span class="name">{{ user?.username }}</span>
+                        <span class="email">{{ user?.email }}</span>
+                    </div>
+                </div>
+                <div class="dropdown-divider"></div>
+                <a class="dropdown-item" (click)="logout()">
+                    <span class="material-icons">logout</span>
+                    Sign out
+                </a>
+            </div>
+        </div>
+    </div>
+</header>
